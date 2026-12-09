@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme E: Charcoal & coral</title>
+<meta name="claude:search" content="Draft one-page website for a telehealth registered dietitian practice focused on diabetes, prediabetes and gut health in California. Visitors read about services, the dietitian, insurance and self-pay pricing, and FAQs, then book through a secure client portal. White and leaf-green design with a large illustration of a glucose line settling over a bowl of food.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Glyco &amp; Gut Nutrition: virtual nutrition care with a registered dietitian for diabetes, prediabetes, IBS, IBD and celiac disease. Telehealth for all of California, ages 12 and up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-clinical: warm, calm, plain-spoken; a clinician you can trust, not a wellness brand
+   IDEA a CGM glucose trace that goes from jagged to steady, resting over a real bowl of food
+   PICTURE full-width hero band: jagged line on the left settling into a calm green range over a bowl of greens, grains and yogurt
+   COLOUR white ground, deep leaf green #1e4a36 fields, citrus yellow #f4b400 accent; night: deep green #0f1f18
+   TYPE Young Serif display + Figtree text
+   LAYOUT title and booking buttons across the top, picture band beneath, then sections in two columns; phone stacks title, picture, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2228,#eceef0);--soft:light-dark(#5b636d,#a9b0b8);--green:light-dark(#1d2228,#eceef0);--leaf:#e4572e;--mint:light-dark(#f5f5f4,#1a1d21);--line:light-dark(#e6e6e3,#2a2e33);--sun:#e4572e;--card:light-dark(#ffffff,#16191d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--green)}
+:root[data-theme=dark] a,:root:not([data-theme=light]) a{color:light-dark(var(--green),#9fdcb5)}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--green);white-space:nowrap}
+.btn.main{background:var(--green);color:#fff}
+.btn.main:hover{background:color-mix(in srgb,var(--green) 85%,#000)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:21px;margin-right:auto}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--leaf)}
+.nav .btn{min-height:42px;font-size:15px;padding:0 18px}
+/* hero */
+.hero{padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.lead{font-size:19px;color:var(--soft);margin-top:16px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.facts b{font-weight:600}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);transform:translateY(-1px)}
+.scene{margin-top:clamp(24px,4vw,44px);background:var(--green);position:relative;height:clamp(240px,34vw,400px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.trace{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+/* sections */
+.alt{background:var(--mint)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin-bottom:4px}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--mint);color:var(--green);margin-bottom:12px}
+:root[data-theme=dark] .tag{color:#bfe8cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#bfe8cf}}
+.icon{width:54px;height:54px;margin-bottom:14px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:30px}
+.sec-head p{color:var(--soft)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{border-top:4px solid var(--green);padding-top:18px}
+.step .n{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:42px;color:var(--leaf);line-height:1}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;background:var(--green);position:relative;overflow:hidden}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait span{position:absolute;left:16px;bottom:14px;color:#fff;font-size:14px;opacity:.85}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cred span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
+/* pricing */
+.price{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0}
+.price b{font-size:18px}
+.price .amt{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:26px;white-space:nowrap}
+.price small{display:block;color:var(--soft);font-size:15px}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.ins div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px}
+.ins b{font-size:16px}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.status{list-style:none;padding:0;margin:10px 0 0}
+.status li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pill{white-space:nowrap;font-size:14px;font-weight:600;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--sun) 28%,transparent)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--leaf)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px}
+/* book */
+.book{background:var(--green);color:#fff}
+.book h2,.book p{color:#fff}
+.book a{color:#fff}
+.book .btn.main{background:var(--sun);border-color:var(--sun);color:#14231c}
+.book .btn.ghost{border-color:#fff;color:#fff}
+.privacy{background:rgba(255,255,255,.1);border-radius:18px;padding:22px;margin-top:8px}
+footer{font-size:15px;color:var(--soft)}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:18px;color:var(--ink)}
+@media(max-width:900px){.grid3,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .step:last-child{grid-column:1/-1}}
+@media(max-width:760px){.htop,.sec-head,.about,.grid2,footer .cols{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}.portrait{aspect-ratio:16/10}}
+@media(max-width:600px){.ins{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:minmax(0,1fr)}.steps .step:last-child{grid-column:auto}.htop{gap:20px}.lead{font-size:17px}body{font-size:16px}.card{padding:20px}}
+
+.ph img,.band-ph img{filter:saturate(.7)}
+.band-ph{margin-top:32px;height:clamp(180px,24vw,300px);border-radius:22px;overflow:hidden}.band-ph img{width:100%;height:100%;object-fit:cover}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.quick a{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--card);font-weight:600}
+.quick a:hover{border-color:var(--leaf)}
+.quick small{color:var(--soft);font-weight:400;font-size:14px}
+@media(max-width:760px){.quick{grid-template-columns:1fr 1fr}}
+
+.cimg{margin:-26px -26px 18px;aspect-ratio:16/9;overflow:hidden;border-radius:18px 18px 0 0}
+.cimg img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero2 .ph{border-radius:24px;overflow:hidden;aspect-ratio:5/4}
+.ov{position:relative;min-height:clamp(440px,60vw,620px);display:flex;align-items:flex-end;padding:max(5vw,16px)}
+.ov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov .panel{position:relative;background:var(--bg);border-radius:22px;padding:clamp(22px,3vw,40px);max-width:620px;box-shadow:0 20px 50px #0003}
+.mos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:36px}
+.mos .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.mos .ph:first-child{aspect-ratio:auto}
+.portrait{background:var(--mint)!important;display:flex;align-items:center;justify-content:center}
+.portrait span{position:static!important;color:var(--soft)!important;font-size:16px!important}
+.switch{position:fixed;right:14px;bottom:14px;z-index:9;background:#111;color:#fff;border-radius:999px;padding:8px 10px;display:flex;gap:6px;font:600 14px system-ui;box-shadow:0 8px 24px #0004}
+.switch a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px}
+.switch a.on{background:#fff;color:#111}
+@media(max-width:760px){.hero2{grid-template-columns:minmax(0,1fr)}.mos{grid-template-columns:1fr 1fr}.mos .ph:first-child{grid-column:1/-1;aspect-ratio:16/9}}
+.btn.main{background:#1d2228;border-color:#1d2228}.book{background:#1d2228}.book .btn.main{background:#e4572e;border-color:#e4572e;color:#fff}.tag{background:#fdece6;color:#a3321a!important}.step{border-top-color:#e4572e}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="../" aria-label="Glyco and Gut Nutrition, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--green)"/><path d="M6 20 C10 9 13 26 17 17 S24 14 28 16" stroke="var(--sun)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Glyco &amp; Gut Nutrition
+    </a>
+    <nav aria-label="Main">
+      <a href="#help">What I help with</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#pricing">Insurance &amp; pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn main" href="#book">Book a visit</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero" style="padding-bottom:clamp(36px,5vw,64px)"><div class="wrap"><div class="hero2"><div><h1>Steadier blood sugar. A calmer gut. Food that still feels like yours.</h1><p class="lead">Online nutrition counseling with a registered dietitian for diabetes, prediabetes, IBS, IBD and celiac disease. By video, anywhere in California, with insurance coverage on the way.</p><div class="ctas">
+        <a class="btn main" href="#book">Book a free 15-minute intro call</a>
+        <a class="btn ghost" href="#pricing">Check insurance &amp; pricing</a>
+      </div></div><div class="ph"><img src="https://images.unsplash.com/photo-1597958792579-bd3517df6399?auto=format&fit=crop&w=1200&q=75" alt="Bowl of fresh vegetables" loading="lazy"></div></div><nav class="quick" aria-label="Quick links"><a href="#help">What I treat<small>Diabetes, gut health</small></a><a href="#pricing">Insurance &amp; prices<small>Plans and self-pay rates</small></a><a href="#how">How it works<small>Three simple steps</small></a><a href="#book">Book a call<small>Free, 15 minutes</small></a></nav></div></section>
+
+<section class="band" id="help">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What I help with</h2>
+      <p>Two areas, done well. Every plan starts with your labs, your symptoms, your schedule and the foods you actually like to eat.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        
+        <span class="tag">Medicare &amp; commercial insurance</span>
+        <h3>Diabetes and prediabetes</h3>
+        <p>Practical eating plans that bring your A1C and daily numbers into range without giving up every food you love.</p>
+        <ul>
+          <li>Type 2 and type 1 diabetes, prediabetes</li>
+          <li>Carb awareness and plate building</li>
+          <li>Reading CGM and meter patterns together</li>
+          <li>Eating out, shift work and family meals</li>
+        </ul>
+      </article>
+      <article class="card">
+        
+        <span class="tag">Commercial insurance</span>
+        <h3>Gut health</h3>
+        <p>Calmer digestion with a plan that is as relaxed as it can be, and only as strict as it needs to be.</p>
+        <ul>
+          <li>IBS, including a guided low-FODMAP approach</li>
+          <li>Crohn's disease and ulcerative colitis</li>
+          <li>Celiac disease and gluten-free living</li>
+          <li>Bloating, reflux and food triggers</li>
+        </ul>
+      </article>
+      <article class="card">
+        
+        <span class="tag">Often alongside the above</span>
+        <h3>Weight and metabolic health</h3>
+        <p>Steady, sustainable changes for weight and heart health, built on the same blood sugar and digestion basics.</p>
+        <ul>
+          <li>No crash diets or meal replacements</li>
+          <li>Nutrition support with GLP-1 medicines</li>
+          <li>Cholesterol and blood pressure basics</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>Everything happens through a secure client portal: booking, forms, video visits and messages. No office visit, no waiting room.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Free intro call</h3><p>Fifteen minutes by video to talk through your goals and check that we are a good fit. No cost and no commitment.</p></div>
+      <div class="step"><div class="n">2</div><h3>First visit</h3><p>A 60-minute assessment of your history, labs, symptoms and habits. You leave with two or three clear first steps.</p></div>
+      <div class="step"><div class="n">3</div><h3>Follow-ups</h3><p>Shorter visits every few weeks to adjust the plan, review your numbers and work through what is getting in the way.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How to book: insurance or self-pay</h2>
+      <p>Two ways to pay. Either way, you start with the same free intro call, and I'll help you figure out which path costs you less.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag">Path 1</span>
+        <h3>Using insurance</h3>
+        <p>I'm joining these plans now. Until yours is active, you can start as self-pay, and I'll let you know the day it's accepted.</p>
+        <div class="ins">
+          <div><b>Medicare</b><span class="pill">Coming soon</span></div>
+          <div><b>Aetna</b><span class="pill">Coming soon</span></div>
+          <div><b>Anthem Blue Cross</b><span class="pill">Coming soon</span></div>
+          <div><b>Blue Shield of California</b><span class="pill">Coming soon</span></div>
+          <div><b>UnitedHealthcare</b><span class="pill">Coming soon</span></div>
+          <div><b>Other plans</b><span class="pill">Superbill</span></div>
+        </div>
+        <p class="note">Medicare covers nutrition therapy for diabetes with no copay when your doctor refers you. Many commercial plans cover it for diabetes and some digestive conditions. I check your benefits before your first visit.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Path 2</span>
+        <h3>Self-pay</h3>
+        <div class="price"><div><b>Intro call</b><small>15 minutes, video</small></div><span class="amt">Free</span></div>
+        <div class="price"><div><b>Initial assessment</b><small>60 minutes</small></div><span class="amt">$130</span></div>
+        <div class="price"><div><b>Follow-up visit</b><small>45 minutes</small></div><span class="amt">$90</span></div>
+        <div class="price"><div><b>Short follow-up</b><small>30 minutes</small></div><span class="amt">$70</span></div>
+        <p class="note">Self-pay rates, paid at the time of service. Pay by card in the secure portal. Your plan isn't listed? Ask for a superbill to submit for possible out-of-network reimbursement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <div class="portrait" role="img" aria-label="Photo placeholder">
+      <span>Your photo goes here</span>
+    </div>
+    <div>
+      <h2>Hi, I'm Isaac Lin, RD</h2>
+      <p>I'm a registered dietitian who has spent about four years in clinical nutrition, most of it in skilled nursing facilities, where diabetes, digestion and recovery from illness are everyday work. I've seen how much the right food plan matters, and how often people are handed a diet sheet with no help making it work.</p>
+      <p>I started Glyco &amp; Gut Nutrition to offer the opposite: unhurried visits, plans built around your culture, budget and routine, and someone who actually looks at your numbers with you.</p>
+      <p>Outside of work, <em>a line about you: what you cook, where you grew up, what you do on weekends.</em></p>
+      <div class="cred"><span>Registered Dietitian (RD), Commission on Dietetic Registration</span><span>NPI 1588248850</span><span>English</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap grid2">
+    <div>
+      <h2>Questions people ask</h2>
+      <p style="color:var(--soft)">Don't see yours? Ask on the intro call, or email a general question. Please keep health details out of email.</p>
+    </div>
+    <div>
+      <details open><summary>Do I need to live in California?</summary><p>You need to be physically located in California at the time of each video visit. Visits are not available while you are in another state or country.</p></details>
+      <details><summary>Do I need a referral from my doctor?</summary><p>Not for self-pay visits. For insurance, many plans and Medicare need a referral or order from your doctor. I can send your doctor the request for you.</p></details>
+      <details><summary>What happens at a video visit?</summary><p>You join from your phone or computer through the secure portal. Have your recent labs, medication list and, if you use one, your glucose meter or CGM app nearby.</p></details>
+      <details><summary>Will I have to give up carbs or my favorite foods?</summary><p>No. The goal is a way of eating you can keep. We look at portions, timing and pairings before we talk about cutting anything out.</p></details>
+      <details><summary>Do you see teenagers?</summary><p>Yes, from age 12. A parent or guardian joins the first visit and signs the consent forms.</p></details>
+      <details><summary>Is this a replacement for my doctor?</summary><p>No. I work alongside your doctor and can send visit summaries with your permission. For a medical emergency, call 911.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap grid2">
+    <div>
+      <h2>Ready to start?</h2>
+      <p>Book a free 15-minute intro call. You'll pick a time, then fill out short intake forms in the secure client portal.</p>
+      <div class="ctas">
+        <a class="btn main" href="#book" id="book-link">Online booking opens soon</a>
+        <a class="btn ghost" href="mailto:glycoandgut@gmail.com">Email a general question</a>
+      </div>
+      <p style="margin-top:14px">glycoandgut@gmail.com</p>
+    </div>
+    <div class="privacy">
+      <h3>Your privacy</h3>
+      <p>This website does not collect health information. Booking, intake forms, messages and visits all happen inside a secure, HIPAA-compliant client portal. Please don't send symptoms, diagnoses or test results by regular email.</p>
+      <p style="margin:0">This site has no forms, so it never collects your information.</p>
+    </div>
+  </div>
+</section>
+<section class="band" id="contact">
+  <div class="wrap grid3">
+    <div><h2>Contact</h2><p style="color:var(--soft)">General questions only. For anything about your health, use the secure portal after booking.</p></div>
+    <div class="card"><h3>Email</h3><p style="margin:0">glycoandgut@gmail.com</p></div>
+    <div class="card"><h3>Referring providers</h3><p style="margin:0">Secure fax coming soon. Email to get set up, without patient details.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap cols">
+    <div>
+      <h3>Glyco &amp; Gut Nutrition</h3>
+      <p>Isaac Lin, RD. Virtual nutrition care for people located in California. Based in Daly City, CA.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>glycoandgut@gmail.com<br>Booking through the secure client portal</p>
+    </div>
+    <div>
+      <h3>Good to know</h3>
+      <p>Not for emergencies: call 911. Information on this site is general and isn't medical advice. Notice of Privacy Practices available in the client portal.</p>
+    </div>
+  </div>
+  <p class="wrap" style="margin-top:24px;font-size:14px">&copy; 2026 Glyco &amp; Gut Nutrition</p>
+</footer>
+<div class="switch" aria-label="Theme options"><a href="d.html">D: Calm cobalt</a><a href="e.html" class=on>E: Charcoal & coral</a><a href="f.html">F: Navy & sky</a></div>
+</body>
+</html>
