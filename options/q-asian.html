@@ -217,6 +217,15 @@ a{color:var(--acc)}.btn.focus-visible,a:focus-visible{outline-color:#e8694a}
 .herbs li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600}
 .caution{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--mint);font-size:15px}
 @media(max-width:760px){.trad{grid-template-columns:minmax(0,1fr)}}
+.lay{background:#fff4ea;border:2px dashed #e8694a;border-radius:14px;padding:10px 14px;margin:0 0 18px;font-weight:600;font-size:15px}
+.tph{border-radius:20px;overflow:hidden;margin:0 0 22px}.tph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8)}
+.v1{aspect-ratio:21/8}
+.v2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:22px}.v2 .tph{aspect-ratio:4/3;margin:0}
+.v3{position:relative;border-radius:22px;overflow:hidden;margin:0 0 22px;min-height:340px;display:flex;align-items:flex-end}
+.v3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.v3::after{content:"";position:absolute;inset:0;background:rgba(12,16,32,.25)}
+.v3 .txt{position:relative;z-index:1;padding:28px;color:#fff;max-width:760px}.v3 .txt h2,.v3 .txt p{color:#fff}.v3{align-items:center}.v3 .txt{margin:28px;background:rgba(15,20,40,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:26px 28px}.v3 .txt p{font-weight:500}
+@media(max-width:760px){.v2{grid-template-columns:1fr}.v1{aspect-ratio:16/9}.v3{min-height:420px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Isaac Lin","honorificSuffix":"RD","jobTitle":"Registered Dietitian","url":"https://glycoandgut.com/","email":"glycoandgut@gmail.com","knowsAbout":["Diabetes","Prediabetes","Irritable bowel syndrome","Inflammatory bowel disease","Celiac disease","Medical nutrition therapy"],"worksFor":{"@type":"Organization","name":"Glyco & Gut Nutrition","url":"https://glycoandgut.com/","areaServed":{"@type":"State","name":"California"}}}
@@ -347,10 +356,8 @@ a{color:var(--acc)}.btn.focus-visible,a:focus-visible{outline-color:#e8694a}
 </section>
 <section class="band alt" id="traditions">
   <div class="wrap chg" style="padding:8px">
-    <div class="sec-head">
-      <h2>Your food traditions, not a generic meal plan</h2>
-      <p>Asian Americans can develop type 2 diabetes at a lower body weight, which is why the American Diabetes Association recommends screening at a lower BMI. Lactose intolerance is also very common among East Asian adults. Yet most handouts for blood sugar and gut health are written around sandwiches, salads and dairy. I build plans around the meals you already eat at home and with family.</p>
-    </div>
+    <div class="v3"><img src="https://images.unsplash.com/photo-1704409043347-fb32f0b6bdcb?auto=format&fit=crop&w=1600&q=75" alt="Wooden table with plates and bowls of home-cooked food" loading="lazy"><div class="txt"><h2>Your food traditions, not a generic meal plan</h2>
+      <p>Asian Americans can develop type 2 diabetes at a lower body weight, which is why the American Diabetes Association recommends screening at a lower BMI. Lactose intolerance is also very common among East Asian adults. Yet most handouts for blood sugar and gut health are written around sandwiches, salads and dairy. I build plans around the meals you already eat at home and with family.</p></div></div>
     <div class="trad">
       <article class="card">
         <h3>Keep the rice, noodles and congee</h3>
