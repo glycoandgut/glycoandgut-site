@@ -14,20 +14,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="articles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Goji berries: what the research says, and how to eat them", "description": "A dietitian's look at goji berry research on eye health and blood sugar, how to fit goji into a diabetes-friendly plan, and who should be careful.", "author": {"@type": "Person", "name": "Isaac Lin", "honorificSuffix": "RD", "jobTitle": "Registered Dietitian", "url": "https://glycoandgut.com/#about"}, "publisher": {"@type": "Organization", "name": "Glyco & Gut Nutrition", "url": "https://glycoandgut.com/"}, "datePublished": "2026-12-11", "dateModified": "2026-12-11", "about": {"@type": "Thing", "name": "Goji berry"}}</script>
+<style>
+.nav nav{align-items:center;gap:22px}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;font-weight:500;font-size:15px;display:flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more .menu{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;min-width:200px;box-shadow:0 12px 30px #0002;z-index:9}
+.more .menu a{padding:9px 12px;border-radius:10px}
+.more .menu a:hover{background:var(--mint)}
+.nav .more{border:0;padding:0}.nav .more summary{font-size:15px;min-height:0;display:flex;color:var(--ink)}.nav .more[open] summary::after,.nav .more summary::after{content:"";font-size:0}@media(prefers-color-scheme:dark){.nav .more summary{color:#9fdcb5}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav">
     <a class="logo" href="../" aria-label="Glyco and Gut Nutrition, home"><img class="ll" src="../img/logo/peach/logo-horizontal.svg" alt="Glyco &amp; Gut Nutrition" width="290" height="64"><img class="ld" src="../img/logo/peach/logo-horizontal-on-dark.svg" alt="" width="290" height="64"></a>
-    <a class="martl" href="index.html">Blog</a>
+    <a class="martl" href="index.html" aria-current="page">Blog</a>
     <nav aria-label="Main">
-      <a href="../#help">What I help with</a>
-      <a href="../#traditions">Food traditions</a>
+      <a href="../#help">Services</a>
       <a href="../#pricing">Insurance &amp; pricing</a>
       <a href="../#about">About</a>
       <a href="index.html" aria-current="page">Blog</a>
-      <a href="../#contact">Contact</a>
+      <a href="../#faq">FAQ</a>
+      <details class="more"><summary>More</summary><div class="menu"><a href="../#traditions">Food traditions</a><a href="../#how">How it works</a><a href="../#contact">Contact</a></div></details>
     </nav>
     <a class="btn" href="../#book">Book a free intro call</a>
   </div>
@@ -127,5 +138,12 @@
   </div>
   <p class="wrap" style="margin-top:24px;font-size:14px">&copy; 2026 Glyco &amp; Gut Nutrition.</p>
 </footer>
+<script>
+document.querySelectorAll('.more').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target.closest('.menu a'))d.open=false});
+  document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false});
+});
+</script>
 </body>
 </html>
