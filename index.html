@@ -228,6 +228,16 @@ a{color:var(--acc)}.btn.focus-visible,a:focus-visible{outline-color:#e8694a}
 @media(max-width:760px){.v2{grid-template-columns:1fr}.v1{aspect-ratio:16/9}.v3{min-height:420px}}
 .martl{display:none;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
 @media(max-width:760px){.martl{display:inline}}
+
+.nav nav{align-items:center;gap:22px}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;font-weight:500;font-size:15px;display:flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more .menu{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;min-width:200px;box-shadow:0 12px 30px #0002;z-index:9}
+.more .menu a{padding:9px 12px;border-radius:10px}
+.more .menu a:hover{background:var(--mint)}
+.nav .more{border:0;padding:0}.nav .more summary{font-size:15px;min-height:0;display:flex;color:var(--ink)}.nav .more[open] summary::after,.nav .more summary::after{content:"";font-size:0}@media(prefers-color-scheme:dark){.nav .more summary{color:#9fdcb5}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Isaac Lin","honorificSuffix":"RD","jobTitle":"Registered Dietitian","url":"https://glycoandgut.com/","email":"glycoandgut@gmail.com","knowsAbout":["Diabetes","Prediabetes","Irritable bowel syndrome","Inflammatory bowel disease","Celiac disease","Medical nutrition therapy"],"worksFor":{"@type":"Organization","name":"Glyco & Gut Nutrition","url":"https://glycoandgut.com/","areaServed":{"@type":"State","name":"California"}}}
@@ -241,14 +251,12 @@ a{color:var(--acc)}.btn.focus-visible,a:focus-visible{outline-color:#e8694a}
     <a class="logo" href="#top" aria-label="Glyco and Gut Nutrition, home"><img class="ll" src="img/logo/peach/logo-horizontal.svg" alt="Glyco &amp; Gut Nutrition" width="290" height="64"><img class="ld" src="img/logo/peach/logo-horizontal-on-dark.svg" alt="" width="290" height="64"></a>
     <a class="martl" href="blog/">Blog</a>
     <nav aria-label="Main">
-      <a href="#help">What I help with</a>
-      <a href="#traditions" >Food traditions</a>
-      <a href="#how">How it works</a>
+      <a href="#help">Services</a>
       <a href="#pricing">Insurance &amp; pricing</a>
       <a href="#about">About</a>
       <a href="blog/">Blog</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <details class="more"><summary>More</summary><div class="menu"><a href="#traditions">Food traditions</a><a href="#how">How it works</a><a href="#contact">Contact</a></div></details>
     </nav>
     <a class="btn main" href="#book">Book a free intro call</a>
   </div>
@@ -485,5 +493,12 @@ a{color:var(--acc)}.btn.focus-visible,a:focus-visible{outline-color:#e8694a}
   </div>
   <p class="wrap" style="margin-top:24px;font-size:14px">&copy; 2026 Glyco &amp; Gut Nutrition. Page last reviewed December 2026 by Isaac Lin, RD.</p>
 </footer>
+<script>
+document.querySelectorAll('.more').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target.closest('.menu a'))d.open=false});
+  document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false});
+});
+</script>
 </body>
 </html>

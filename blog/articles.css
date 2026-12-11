@@ -123,3 +123,16 @@ a.pcard:hover{border-color:var(--btn)}
 @media(prefers-color-scheme:dark){.filters button[aria-pressed=true]{background:#f3ece6;border-color:#f3ece6;color:#1f2a44}}
 .filters{margin-bottom:6px}
 [data-s][hidden]{display:none!important}
+
+/* Same header as the main page: in dark mode the main page shows links in green */
+@media(prefers-color-scheme:dark){a{color:#9fdcb5}.nav nav a,.martl{color:#9fdcb5}.nav nav a[aria-current]{color:#9fdcb5;text-decoration:underline;text-underline-offset:6px}a.btn{color:#1f2a44}.cta a.btn{color:#1f2a44}.chips a,.filters button{color:var(--ink)}.acard,.pcard,.feature{color:var(--ink)}}
+.nav nav a[aria-current]{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--btn);text-decoration-thickness:2px;text-underline-offset:6px}
+.martl[aria-current]{color:var(--ink)}
+/* condensed top */
+.top1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.top1 h1{font-size:clamp(28px,3.4vw,38px)}
+.top1 p{margin:0;color:var(--soft);font-size:17px}
+.top2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.top2 h1{font-size:clamp(28px,3.4vw,38px)}
+.top2 .chips{margin:0}
+main.band{padding-top:clamp(20px,3vw,32px)}
